@@ -1,11 +1,15 @@
-# The Cupertino Collection Fonts
+# Cupertino Collection Fonts
 
-[Try the interactive font testers](https://dylanmcd8.github.io/Cupertino-Collection-Fonts/)
+### [Apple Garamond Pro](Apple%20Garamond%20Pro/)
 
-| Family | About | Interactive preview |
-| --- | --- | --- |
-| [Apple Garamond Pro](Apple%20Garamond%20Pro/) | Five weights with matching italics, available as static and variable collections. | [Try the variable font](https://dylanmcd8.github.io/Cupertino-Collection-Fonts/Apple%20Garamond%20Pro/Assets/Apple%20Garamond%20Pro%20Variable.html) |
-| [Podium Sans](Podium%20Sans/) | A TrueType reconstruction of the iPod photo bitmap typeface. | [Compare the bitmap and outlines](Podium%20Sans/Assets/Podium%20Sans%20Comparison.png) |
-| [San Myria Pro](San%20Myria/) | A blend of SF Pro Display and Myriad Pro in three weights. | [Explore the blend](https://dylanmcd8.github.io/Cupertino-Collection-Fonts/San%20Myria/Experimentation%20Website/index.html) |
+[![Apple Garamond Pro font showcase](Apple%20Garamond%20Pro/Assets/Font%20Showcase.webp)](Apple%20Garamond%20Pro/)
 
-Each family folder includes downloads, design notes, and ownership information. These are unofficial projects from [The Cupertino Collection](https://cupertinocollection.com).
+### [Podium Sans](Podium%20Sans/)
+
+[![Podium Sans font showcase](Podium%20Sans/Assets/Font%20Showcase.webp)](Podium%20Sans/)
+
+### [San Myria Pro](San%20Myria/)
+
+[![San Myria Pro font showcase](San%20Myria/Assets/Font%20Showcase.webp)](San%20Myria/)
+
+[The Cupertino Collection](https://cupertinocollection.com)
