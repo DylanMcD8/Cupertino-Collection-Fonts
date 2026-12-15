@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>San Myria Pro — SF Pro × Myriad Pro</title>
+<style>
+*{box-sizing:border-box}
+:root{--blue:#0066cc;--accent:#007aff;--light:#f5f5f7;--line:#dedee2}
+body{margin:0;background:white;color:#1d1d1f;font:400 17px/1.35 SanMyria,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(90%,1130px);margin:auto;padding-bottom:60px}
+header,.controls,.entry,.between,.detailbar,.detailbar label,.presets,button{display:flex;align-items:center}
+header,.controls,.between,.detailbar{justify-content:space-between}
+header{padding:26px 0 21px;border-bottom:1px solid var(--line)}
+h1,h2{margin:0;line-height:1.15;letter-spacing:-.026em}
+h1{font-size:clamp(30px,3.5vw,40px);font-weight:700}
+h2{font-size:25px;font-weight:600}
+button,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:none;padding:0;justify-content:center}
+button:focus-visible,input:focus-visible{outline:3px solid #007aff80;outline-offset:3px}
+#reset,#next{gap:6px;color:var(--blue);font-size:16px;min-height:36px;white-space:nowrap}
+#reset:hover,#next:hover{text-decoration:underline}
+.controls{padding-top:27px;gap:32px}
+.entry{gap:15px;flex:1;min-width:0}
+.entry label{white-space:nowrap;font-weight:600}
+#sample{min-width:0;width:100%;max-width:360px;height:40px;background:var(--light);border:1px solid transparent;border-radius:11px;padding:0 14px}
+.segments{display:flex;padding:3px;border-radius:11px;background:#ededf0}
+.segments button{font-size:15px;font-weight:600;flex:1;min-width:95px;padding:7px 12px;border-radius:8px}
+.segments button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0002,0 0 0 .5px #00000009}
+#note{color:#ad3000;font-size:15px;margin-top:10px}#note:empty{display:none}
+#stage,#grid,.tile svg{display:block;width:100%;overflow:visible}
+#stage{margin:34px auto 24px;aspect-ratio:4.4}
+.between{display:grid;grid-template-columns:1fr auto 1fr}
+.between button{width:134px;height:34px;justify-self:start;position:relative}
+.between button:last-child{justify-self:end}
+.between button svg{width:100%;height:auto}
+.between button:hover{color:var(--blue)}
+output{font-size:18px;color:var(--blue);font-weight:600}
+input[type=range]{width:100%;height:38px;cursor:ew-resize;background:none;appearance:none;margin:0;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:8px;background:linear-gradient(90deg,var(--accent) var(--t),#dedee3 var(--t))}
+input[type=range]::-webkit-slider-thumb{appearance:none;background:white;border:1px solid #0001;width:27px;height:27px;border-radius:50%;margin-top:-11px;box-shadow:0 1px 5px #0003,0 3px 10px #0001}
+input[type=range]::-moz-range-track{height:5px;border-radius:8px;background:linear-gradient(90deg,var(--accent) var(--t),#dedee3 var(--t))}
+input[type=range]::-moz-range-thumb{background:white;border:1px solid #0001;width:26px;height:26px;border-radius:50%;box-shadow:0 1px 5px #0003}
+.presets{justify-content:center;gap:10px;margin:12px auto 39px}
+.presets button{font-size:15px;font-weight:600;min-width:86px;padding:7px 16px;border-radius:24px;background:var(--light)}
+.presets button:hover{background:#e9e9ed}
+.presets button[aria-pressed=true]{background:var(--blue);color:#fff}
+.detailbar,.line{padding:28px 0 20px;border-top:1px solid var(--line)}
+.detailbar label{font-size:16px;gap:.24em;cursor:pointer}
+#compare{appearance:none;position:relative;background:#d2d2d7;border-radius:30px;width:37px;height:22px;margin:0 6px 0 0;cursor:pointer}
+#compare:checked{background:var(--accent)}
+#compare::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}
+#compare:checked::after{left:17px}
+.sf{color:var(--blue)}.myriad{color:#c43722}
+.outline path{fill:none;stroke:currentColor;stroke-width:20;stroke-linejoin:round}
+.features{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:32px}
+.tile{padding:4% 14%;border-radius:16px;cursor:zoom-in;background:var(--light);min-width:0}
+.tile:hover{background:#ebebef}
+@media(max-width:860px){
+ .controls{flex-direction:column;align-items:stretch;gap:16px}
+ .entry{gap:10px}#sample{max-width:none;flex:1}
+ .segments button{min-width:0;padding:7px 4px}
+}
+@media(max-width:620px){
+ header{padding:18px 0 14px}.controls{padding-top:18px}
+ .entry{display:grid;grid-template-columns:1fr auto;gap:4px}
+ #sample{grid-row:2;grid-column:1/-1}
+ #stage{margin:32px 0 24px}
+ .between button{width:min(30vw,112px)}output{font-size:15px}
+ .presets{margin:7px auto 25px;gap:7px}.presets button{min-width:78px;padding:8px 11px}
+ .detailbar,.line{padding:22px 0 16px}.detailbar{flex-direction:column;align-items:start;gap:14px}
+ .features{gap:6px;margin-bottom:24px}.tile{padding:12% 6%;border-radius:10px}
+ h2{font-size:22px}
+}
+</style>
+<main>
+<header><h1>San Myria Pro</h1>
+<button id="reset"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 2v4h4M2.6 6a5.8 5.8 0 1 1 .2 5"/></svg>Reset</button></header>
+<label hidden id="fontPicker" style="font-size:15px"><span>To use San Myria Pro for the controls, select San Myria Pro.ttc from the parent folder.</span> <input type="file" accept=".ttc"></label>
+<section class="controls">
+<div class="entry"><label for="sample">Sample text:</label><input id="sample" type="text" value="Think different." maxlength="42" spellcheck="false" placeholder="Think different." autocomplete="off"><button id="next">Next sample<svg width="7" height="12" viewBox="0 0 7 12" aria-hidden="true"><path d="M1 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="segments" role="group" aria-label="Weight"><button>Regular</button><button>Semibold</button><button>Bold</button></div></section>
+<div id="note" role="status"></div>
+<svg id="stage" role="img" viewBox="0 0 1100 250"></svg>
+<div class="between"><button data-t="0">SF Pro Display</button><output for="ratio"></output><button data-t="100">Myriad Pro</button></div>
+<input id="ratio" aria-label="Myriad Pro percentage" type="range" min="0" max="100" value="50">
+<div class="presets"><button data-t="20">80 / 20</button><button data-t="50">50 / 50</button><button data-t="80">20 / 80</button></div>
+<div class="detailbar"><h2>Letter details</h2><label><input type="checkbox" id="compare"> Show <span class="sf">SF Pro</span> and <span class="myriad">Myriad</span> outlines</label></div>
+<section class="features" aria-label="Letter details"></section>
+<div class="line"><h2>At smaller sizes</h2></div>
+<svg id="grid" role="img" aria-label="Alphabet, numerals and punctuation"></svg>
+</main>
+<script>
+const collectionName='San Myria Pro.ttc'
+// Font collections use absolute table offsets. Build a browser-readable font
+// for each face, keeping the outlines and layout tables unchanged.
+function unpack(buffer,index){
+ const src=new DataView(buffer)
+ if(src.getUint32(0)!==0x74746366 || src.getUint32(8)!==3) throw Error('Expected the three-face TTC')
+ const start=src.getUint32(12+index*4),count=src.getUint16(start+4)
+ const header=12+count*16
+ let size=header
+ for(let n=0;n<count;n++)size+=Math.ceil(src.getUint32(start+24+n*16)/4)*4
+ if(size>buffer.byteLength+header)throw Error('Invalid collection')
+ const bytes=new Uint8Array(size),view=new DataView(bytes.buffer)
+ bytes.set(new Uint8Array(buffer,start,header))
+ let at=header,adjust
+ for(let n=0;n<count;n++){
+  const entry=12+n*16,from=view.getUint32(entry+8),len=view.getUint32(entry+12)
+  bytes.set(new Uint8Array(buffer,from,len),at)
+  view.setUint32(entry+8,at)
+  if(view.getUint32(entry)===0x68656164)adjust=at+8
+  at+=Math.ceil(len/4)*4
+ }
+ if(!adjust)throw Error('Missing header')
+ view.setUint32(adjust,0)
+ let sum=0
+ for(let n=0;n<size;n+=4)sum=(sum+view.getUint32(n))>>>0
+ view.setUint32(adjust,0xb1b0afba-sum)
+ return bytes.buffer
+}
+
+const picker=document.querySelector('#fontPicker');
+async function useCollection(buffer){
+ const faces=['400','600','700'].map((weight,i)=>new FontFace('SanMyria',unpack(buffer,i),{weight}));
+ await Promise.all(faces.map(f=>f.load()));
+ faces.forEach(f=>document.fonts.add(f));
+ picker.hidden=true;
+}
+picker.querySelector('input').onchange=async event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ try{await useCollection(await file.arrayBuffer())}
+ catch{picker.querySelector('span').textContent='Choose a valid San Myria Pro.ttc file.'}
+};
+fetch('../'+collectionName).then(r=>{
+ if(!r.ok)throw Error('Missing collection');
+ return r.arrayBuffer();
+}).then(useCollection).catch(async()=>{
+ try{
+  const localFaces=['Regular','Semibold','Bold'].map((style,i)=>new FontFace('SanMyria','local("SanMyriaPro-'+style+'")',{weight:['400','600','700'][i]}));
+  await Promise.all(localFaces.map(f=>f.load()));
+  localFaces.forEach(f=>document.fonts.add(f));
+ }catch{picker.hidden=false}
+});
+</script>
+<script src="./outlines.js"></script>
+<script>
+if(typeof fonts==='undefined'){
+ document.querySelector('#note').textContent='Place outlines.js beside this page and reload to use the mixer.';
+ throw new Error('Missing outlines.js');
+}
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const samples=['Think different.','Hello, Macintosh.','A quick brown fox jumps over the lazy dog.','Wavy Quills & $99','ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'];
+let sampleIndex=0,weight='Semibold';
+function letter(c,t,w){
+ if(c==='$'){
+  const {advance,d}=letter('S',t,w);
+  const width={Regular:138,Semibold:178,Bold:210}[w];
+  const bars=[-85,1695].map(y=>'<rect x="'+(advance-width)/2+'" y="'+y+'" width="'+width+'" height="390"/>').join('');
+  return {advance,svg:'<path transform="translate('+advance*.0175+' 145) scale(.965 .855)" d="'+d+'"/>'+bars};
+ }
+ const [a,b,paths]=fonts[w][c],u=1-t;
+ const d=paths.map(arr=>{
+   let pairs=[];
+   for(let i=0;i<arr.length;i+=4)pairs.push(Math.round(arr[i]*u+arr[i+2]*t)+','+Math.round(arr[i+1]*u+arr[i+3]*t));
+   return 'M'+pairs.join(' ')+'Z';
+ }).join('');
+ return {d,advance:a*u+b*t};
+}
+function word(s,t,w,x,y,h,max,align='start',spacing=0){
+ let pos=0,d='';
+ for(let c of s){
+   let g=letter(c,t,w);
+   if(g.svg)d+='<g transform="translate('+Math.round(pos)+' 0)">'+g.svg+'</g>';
+   else if(g.d)d+='<path transform="translate('+Math.round(pos)+' 0)" d="'+g.d+'"/>';
+   pos+=g.advance+spacing;
+ }
+ let k=Math.min(h/2000,max/(pos-spacing));
+ if(align==='center')x-=k*(pos-spacing)/2;
+ if(align==='end')x-=k*(pos-spacing);
+ return '<g fill="currentColor" fill-rule="evenodd" transform="translate('+x+' '+y+') scale('+k+' '+(-k)+')">'+d+'</g>';
+}
+// Use the original endpoint shapes for the two labels, independent of the mix.
+for(const button of all('.between button')){
+ const label=button.textContent, right=button.dataset.t==='100';
+ button.setAttribute('aria-label',label);
+ const glyphs=word(label,right?1:0,'Semibold',right?134:0,18,13,134,right?'end':'start');
+ button.innerHTML='<svg viewBox="0 0 134 26" aria-hidden="true">'+glyphs+'</svg>';
+}
+let slider=$('#ratio'),input=$('#sample');
+function clean(){
+ let raw=input.value.replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-');
+ let text=Array.from(raw).filter(c=>c==="$"||Object.hasOwn(fonts[weight],c)).join('');
+ $('#note').textContent=raw===text?'':'Some characters are unavailable in this study. Try English letters, numbers and basic punctuation.';
+ return text.trim()||samples[0];
+}
+function paint(){
+ const p=+slider.value,t=p/100,w=weight,s=clean();
+ $('#stage').innerHTML=word(s,t,w,550,184,164,1084,'center',-19);
+ $('#stage').setAttribute('aria-label',s);
+ $('output').textContent=(100-p)+'% / '+p+'%';
+ slider.setAttribute('aria-valuetext',(100-p)+' percent SF Pro Display and '+p+' percent Myriad Pro');
+ slider.style.setProperty('--t',p+'%');
+ all('.segments button').forEach(el=>el.setAttribute('aria-pressed',String(el.textContent===w)));
+ all('[data-t]').forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.t===p)));
+ for(const tile of all('.tile')){
+  const glyph=ratio=>word(tile.dataset.char,ratio,w,90,142,102,174,'center');
+  tile.querySelector('svg').innerHTML=glyph(t)+($('#compare').checked?
+    '<g class="outline sf">'+glyph(0)+'</g><g class="outline myriad">'+glyph(1)+'</g>':'');
+ }
+ let mobile=innerWidth<720;
+ let lines=mobile?['ABCDEFGHIJKLM','NOPQRSTUVWXYZ','abcdefghijklm','nopqrstuvwxyz','0123456789 &@?!']:['ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz','0123456789   & @ ! ? % + /'];
+ let ww=mobile?630:1150;
+ $('#grid').setAttribute('viewBox','0 0 '+ww+' '+(lines.length*65+5));
+ $('#grid').innerHTML=lines.map((s,i)=>word(s,t,w,0,i*65+45,41,ww-5,'start',48)).join('');
+}
+for(const c of 'CeaQ5'){
+ const tile=document.createElement('button');
+ tile.className='tile';tile.dataset.char=c;
+ tile.setAttribute('aria-label','Enlarge '+c);
+ tile.innerHTML='<svg viewBox="0 0 180 180" aria-hidden="true"></svg>';
+ tile.onclick=()=>{input.value=c;paint();input.select()};
+ $('.features').append(tile);
+}
+$('#next').onclick=()=>{
+ sampleIndex=(sampleIndex+1)%samples.length;
+ input.value=samples[sampleIndex];paint();
+};
+$('#reset').onclick=()=>{
+ sampleIndex=0;input.value=samples[0];weight='Semibold';slider.value=50;
+ $('#compare').checked=false;paint();
+};
+$('#compare').onchange=paint;
+input.oninput=slider.oninput=paint;
+all('[data-t]').forEach(el=>el.onclick=()=>{slider.value=el.dataset.t;paint()});
+all('.segments button').forEach(el=>el.onclick=()=>{weight=el.textContent;paint()});
+window.addEventListener('resize',paint);paint();
+</script></html>

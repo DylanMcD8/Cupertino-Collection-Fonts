@@ -1,0 +1,46 @@
+name: Deploy font testers
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Collect the landing page and tester assets
+        run: |
+          mkdir _site
+          cp --parents index.html \
+            "Apple Garamond Pro/Assets/Variable Preview.webp" \
+            "Apple Garamond Pro/Assets/Apple Garamond Pro Variable.html" \
+            "Apple Garamond Pro/Apple Garamond Pro Variable.ttc" \
+            "San Myria/Assets/Blend Preview.webp" \
+            "San Myria/Experimentation Website/index.html" \
+            "San Myria/Experimentation Website/outlines.js" \
+            "San Myria/San Myria Pro.ttc" _site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

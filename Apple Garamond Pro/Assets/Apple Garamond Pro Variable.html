@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple Garamond Pro Variable</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#211f1c;--accent:#914323;--rule:#cdcac1;--w:400;--size:112px;margin:0 auto;background:#faf9f5;color:var(--ink);padding:0 5vw;max-width:1510px;font:16px -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif}
+header,footer,.tools,.above,label,.names{display:flex;align-items:center;justify-content:space-between}
+header{padding:40px 0 27px;border-bottom:1px solid var(--ink)}
+h1{margin:0;font:400 clamp(30px,4vw,63px)/1 AG;letter-spacing:-.02em}
+h1 span{font-size:.75em;margin-right:.27em;vertical-align:.04em}
+small,.above,footer{color:#6b645c;font-size:14px}
+button{font:inherit;background:none;cursor:pointer;color:inherit;border:0;padding:6px 0;border-bottom:1px solid transparent}
+button:hover,button[aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.tools{gap:7%;padding:30px 0 23px;align-items:flex-start;border-bottom:1px solid var(--rule)}
+.tools>div{flex:1}
+.tools>div:first-child{flex:2.4}
+label{font-size:16px;font-weight:550;margin:0 0 11px}
+output{font-weight:500;font-variant-numeric:tabular-nums;color:var(--accent)}
+input{width:100%;margin:4px 0 8px;accent-color:var(--ink);cursor:pointer}
+.names{gap:9px;flex-wrap:wrap;justify-content:flex-start;column-gap:clamp(13px,3.1vw,48px);font-size:15px}
+.above{margin-top:20px;gap:18px;justify-content:flex-start}
+.above span{margin-right:auto}
+article{margin:20px 0 34px}
+p{font:var(--w) min(var(--size),20vw)/1.16 AG;letter-spacing:-.014em;margin:0;padding:8px 0;overflow-wrap:anywhere;white-space:pre-wrap;outline-offset:4px}
+p:focus-visible{outline:1px dashed var(--rule)}
+#alt{font-style:italic}
+footer{padding:22px 0 36px;border-top:1px solid var(--rule);gap:26px}
+#symbols{font:var(--w) clamp(23px,2.65vw,42px) AG;word-spacing:.18em;color:var(--ink)}
+@media(max-width:710px){header{padding-top:27px}header small{display:none}.tools{display:block}.tools>div+div{margin-top:25px}.names{font-size:14px;justify-content:space-between;column-gap:6px}.above{flex-wrap:wrap;font-size:13px}footer{display:block}#symbols{margin-top:14px}article{margin:20px 0}}
+#fontPrompt{padding:18px 0;border-bottom:1px solid var(--rule);line-height:1.7}
+#fontPrompt input{display:block;width:auto;max-width:100%}
+.loading article,.loading #symbols,.loading h1 span{visibility:hidden}
+</style>
+<body class="loading">
+<header><h1><span></span>Apple Garamond Pro Variable</h1><small>Roman &amp; Italic &nbsp; / &nbsp; 300–700</small></header>
+<div id="fontPrompt" hidden><span id="fontHelp"></span><input type="file" id="pickFont" accept=".ttc" aria-label="Choose the Apple Garamond Pro Variable collection"></div>
+<div class="tools">
+<div><label for="w">Weight <output id="wt"></output></label><input id="w" type="range" min="300" max="700" value="400" step="1"><div class="names">
+<button data-w="300">Light</button><button data-w="350">Medium</button><button data-w="400">Book</button><button data-w="600">Semibold</button><button data-w="700">Bold</button>
+</div></div>
+<div><label for="size">Size <output id="pt"></output></label><input id="size" type="range" min="18" max="200" value="112"></div>
+</div>
+<div class="above"><span>Type in either line to edit both.</span><button id="sample">Next sample</button><button id="reset">Reset</button></div>
+<article><p contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Roman sample" id="roman">Think different.</p>
+<p contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-label="Italic sample" id="alt">Think different.</p></article>
+<footer><span>Figures &amp; symbols</span><div id="symbols">0123456789 &amp; $ £ ¥ ¼ ½ π Ω ∑ √ ∞ ≠ </div></footer>
+<script>
+const el=id=>document.getElementById(id), w=el('w'), size=el('size'), btns=document.querySelectorAll('[data-w]'), r=el('roman'), i=el('alt')
+const samples=['Think different.','Hello, Macintosh.','A quick brown fox jumps over the lazy dog.','Wavy Quills & $99','ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz']
+let n=0
+function update(){
+ document.body.style.setProperty('--w',w.value)
+ document.body.style.setProperty('--size',size.value+'px')
+ el('wt').textContent=w.value
+ el('pt').textContent=size.value+' px'
+ btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===w.value)))
+}
+w.oninput=size.oninput=update
+btns.forEach(b=>b.onclick=()=>{w.value=b.dataset.w;update()})
+r.oninput=()=>i.textContent=r.innerText
+i.oninput=()=>r.textContent=i.innerText
+el('sample').onclick=()=>{n=(n+1)%samples.length;r.textContent=i.textContent=samples[n]}
+el('reset').onclick=()=>{n=0;r.textContent=i.textContent=samples[0];w.value=400;size.value=112;update()}
+update()
+const collectionName='Apple Garamond Pro Variable.ttc'
+// Font collections use absolute table offsets. Build a browser-readable font
+// for each face, keeping the variable outlines and layout tables unchanged.
+function unpack(buffer,index){
+ const src=new DataView(buffer)
+ if(src.getUint32(0)!==0x74746366 || src.getUint32(8)!==2) throw Error('Expected the two-face TTC')
+ const start=src.getUint32(12+index*4),count=src.getUint16(start+4)
+ const header=12+count*16
+ let size=header
+ for(let n=0;n<count;n++)size+=Math.ceil(src.getUint32(start+24+n*16)/4)*4
+ if(size>buffer.byteLength+header)throw Error('Invalid collection')
+ const bytes=new Uint8Array(size),view=new DataView(bytes.buffer)
+ bytes.set(new Uint8Array(buffer,start,header))
+ let at=header,adjust
+ for(let n=0;n<count;n++){
+  const entry=12+n*16,from=view.getUint32(entry+8),len=view.getUint32(entry+12)
+  bytes.set(new Uint8Array(buffer,from,len),at)
+  view.setUint32(entry+8,at)
+  if(view.getUint32(entry)===0x68656164)adjust=at+8
+  at+=Math.ceil(len/4)*4
+ }
+ if(!adjust)throw Error('Missing header')
+ view.setUint32(adjust,0)
+ let sum=0
+ for(let n=0;n<size;n+=4)sum=(sum+view.getUint32(n))>>>0
+ view.setUint32(adjust,0xb1b0afba-sum)
+ return bytes.buffer
+}
+const promptBox=el('fontPrompt')
+async function useFonts(buffer){
+ const faces=['normal','italic'].map((style,index)=>new FontFace('AG',unpack(buffer,index),{style,weight:'300 700'}))
+ await Promise.all(faces.map(face=>face.load()))
+ faces.forEach(face=>document.fonts.add(face))
+ promptBox.hidden=true
+ document.body.classList.remove('loading')
+}
+function showPicker(){
+ promptBox.hidden=false
+ el('fontHelp').textContent='Select '+collectionName+' from the Apple Garamond Pro folder one level above Assets.'
+}
+el('pickFont').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ try{await useFonts(await file.arrayBuffer())}catch{el('fontHelp').textContent='Could not read that file. Choose '+collectionName+'.'}
+}
+fetch('../'+collectionName).then(r=>{
+ if(!r.ok)throw Error('Missing font')
+ return r.arrayBuffer()
+}).then(useFonts).catch(showPicker)
+</script></body></html>
