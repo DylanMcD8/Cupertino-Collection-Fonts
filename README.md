@@ -4,6 +4,10 @@
 
 [![Apple Garamond Pro font showcase](Apple%20Garamond%20Pro/Assets/Font%20Showcase.webp)](Apple%20Garamond%20Pro/)
 
+### [Chicago Pro](Chicago%20Pro/)
+
+[!Chicago Pro font showcase](Chicago%20Pro/Assets/Font%20Showcase.webp)](Chicago%20Pro/)
+
 ### [Podium Sans](Podium%20Sans/)
 
 [![Podium Sans font showcase](Podium%20Sans/Assets/Font%20Showcase.webp)](Podium%20Sans/)
